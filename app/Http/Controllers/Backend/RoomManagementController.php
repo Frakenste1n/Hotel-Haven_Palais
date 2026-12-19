@@ -34,17 +34,47 @@ class RoomManagementController extends Controller
             : $this->emptyPage();
         $rooms = $user->allows('rooms.view')
             ? Room::with('roomType')
-                ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
-                ->when($request->filled('q'), function ($q) use ($request) {
+            ->when(
+                $request->filled('status'),
+                fn($q) => $q->where(
+                    'status',
+                    $request->status
+                )
+            )
+            ->when(
+                $request->filled('q'),
+                function ($q) use ($request) {
                     $term = '%' . $request->q . '%';
                     $q->where(function ($inner) use ($term) {
-                        $inner->where('room_number', 'like', $term)
-                            ->orWhere('floor', 'like', $term)
-                            ->orWhereHas('roomType', fn ($type) => $type->where('name', 'like', $term));
+
+                        $inner->where(
+                            'room_number',
+                            'like',
+                            $term
+                        )
+
+                            ->orWhere(
+                                'floor',
+                                'like',
+                                $term
+                            )
+
+                            ->orWhereHas(
+                                'roomType',
+                                fn($type) => $type->where(
+                                    'name',
+                                    'like',
+                                    $term
+                                )
+                            );
                     });
-                })
-                ->latest()
-                ->paginate(10)
+                }
+            )
+
+            ->orderBy('room_number')
+            ->paginate(10, ['*'], 'units_page')
+            ->withQueryString()
+
             : $this->emptyPage();
         $facilities = $user->allows('room_facilities.view')
             ? RoomFacility::orderBy('name')->paginate(10, ['*'], 'facilities_page')->withQueryString()
@@ -72,7 +102,7 @@ class RoomManagementController extends Controller
             'slug' => $data['slug'] ?? $this->uniqueSlug($data['name'], RoomCategory::class),
             'description' => $data['description'] ?? null,
             'sort_order' => $data['sort_order'] ?? 0,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         return redirect()
@@ -95,7 +125,7 @@ class RoomManagementController extends Controller
             'slug' => $data['slug'] ?? $this->uniqueSlug($data['name'], RoomCategory::class, $roomCategory->id),
             'description' => $data['description'] ?? null,
             'sort_order' => $data['sort_order'] ?? 0,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         return redirect()
@@ -150,7 +180,7 @@ class RoomManagementController extends Controller
             'room_size' => $data['room_size'] ?? null,
             'max_occupancy' => $data['max_occupancy'] ?? null,
             'is_featured' => $request->boolean('is_featured'),
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         $roomType->facilities()->sync($data['facility_ids'] ?? []);
@@ -193,7 +223,7 @@ class RoomManagementController extends Controller
             'room_size' => $data['room_size'] ?? null,
             'max_occupancy' => $data['max_occupancy'] ?? null,
             'is_featured' => $request->boolean('is_featured'),
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         $roomType->facilities()->sync($data['facility_ids'] ?? []);
@@ -221,7 +251,7 @@ class RoomManagementController extends Controller
     public function storeRoom(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'room_type_id' => ['required', 'exists:room_types,id'],
+            'room_type_id' => ['required', Rule::exists('room_types', 'id')->whereNull('deleted_at')],
             'room_number' => ['required', 'string', 'max:50', 'unique:rooms,room_number'],
             'floor' => ['nullable', 'string', 'max:20'],
             'status' => ['required', Rule::in(['available', 'occupied', 'maintenance', 'out_of_order', 'cleaning'])],
@@ -235,7 +265,7 @@ class RoomManagementController extends Controller
             'floor' => $data['floor'] ?? null,
             'status' => $data['status'],
             'notes' => $data['notes'] ?? null,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         return redirect()
@@ -260,7 +290,7 @@ class RoomManagementController extends Controller
             'floor' => $data['floor'] ?? null,
             'status' => $data['status'],
             'notes' => $data['notes'] ?? null,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         return redirect()
@@ -295,7 +325,7 @@ class RoomManagementController extends Controller
             'name' => $data['name'],
             'icon' => $data['icon'] ?? null,
             'description' => $data['description'] ?? null,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         return redirect()
@@ -316,7 +346,7 @@ class RoomManagementController extends Controller
             'name' => $data['name'],
             'icon' => $data['icon'] ?? null,
             'description' => $data['description'] ?? null,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         return redirect()

@@ -7,14 +7,14 @@
 
 @section('content')
 
-    <h1>Selamat Datang di Haven Palais</h1>
+<h1>Selamat Datang di Haven Palais</h1>
 
 @endsection
 
 <head>
     <meta charset="utf-8" />
     @if($site->site_favicon)
-        <link rel="icon" href="{{ $site->fileUrl('site_favicon') }}">
+    <link rel="icon" href="{{ $site->fileUrl('site_favicon') }}">
     @endif
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="web_dashboard" name="shell-type" />
@@ -57,7 +57,153 @@
     </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script
-        id="tailwind-config">tailwind.config = { "darkMode": "class", "theme": { "extend": { "colors": { "on-primary": "#ffffff", "error-container": "#ffdad6", "on-error": "#ffffff", "primary-fixed": "#d5e5f0", "tertiary-container": "#1a2a37", "background": "#faf9f7", "on-surface": "#1a1c1b", "on-tertiary-container": "#8191a2", "on-tertiary-fixed": "#0d1d2a", "on-primary-fixed-variant": "#3a4951", "on-secondary-fixed": "#281800", "on-secondary-container": "#78603e", "surface-dim": "#dadad8", "on-secondary-fixed-variant": "#584323", "error": "#ba1a1a", "secondary-fixed-dim": "#e0c298", "inverse-surface": "#2f3130", "on-secondary": "#ffffff", "surface-container-low": "#f4f3f1", "surface-bright": "#faf9f7", "secondary-fixed": "#fedeb2", "secondary-container": "#fedeb2", "inverse-primary": "#b9c9d3", "on-tertiary-fixed-variant": "#394857", "on-surface-variant": "#43474a", "surface-container": "#efeeec", "surface": "#faf9f7", "on-background": "#1a1c1b", "tertiary-fixed": "#d4e4f6", "outline-variant": "#c3c7ca", "surface-variant": "#e3e2e0", "tertiary-fixed-dim": "#b8c8da", "surface-container-highest": "#e3e2e0", "surface-container-high": "#e9e8e6", "on-error-container": "#93000a", "on-primary-container": "#82919b", "primary": "#06151d", "on-tertiary": "#ffffff", "on-primary-fixed": "#0e1d25", "tertiary": "#051522", "secondary": "#725b38", "primary-fixed-dim": "#b9c9d3", "surface-tint": "#51616a", "primary-container": "#1b2a32", "inverse-on-surface": "#f1f1ef", "outline": "#73787b", "surface-container-lowest": "#ffffff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.5rem", "space-xl": "2.5rem", "space-md": "1rem", "space-lg": "1.5rem", "gutter": "2rem", "space-3xl": "6rem", "space-xs": "0.25rem", "gutter-mobile": "1rem", "space-2xl": "4rem", "margin-mobile": "1.5rem", "margin": "4rem" }, "fontFamily": { "title-editorial": ["Playfair Display"], "body-sm": ["Plus Jakarta Sans"], "display-hero": ["Playfair Display"], "headline-lg-mobile": ["Playfair Display"], "body-md": ["Plus Jakarta Sans"], "headline-sm": ["Playfair Display"], "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-uppercase": ["Plus Jakarta Sans"], "headline-lg": ["Playfair Display"], "display-hero-mobile": ["Playfair Display"], "headline-md": ["Playfair Display"] }, "fontSize": { "title-editorial": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "0.01em", "fontWeight": "500" }], "body-sm": ["0.875rem", { "lineHeight": "1.375rem", "fontWeight": "400" }], "display-hero": ["4.5rem", { "lineHeight": "5rem", "letterSpacing": "-0.02em", "fontWeight": "400" }], "headline-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "0em", "fontWeight": "400" }], "body-md": ["1rem", { "lineHeight": "1.625rem", "fontWeight": "400" }], "headline-sm": ["1.5rem", { "lineHeight": "2rem", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.875rem", "fontWeight": "400" }], "label-md": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "500" }], "label-uppercase": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.12em", "fontWeight": "600" }], "headline-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.01em", "fontWeight": "400" }], "display-hero-mobile": ["2.75rem", { "lineHeight": "3.25rem", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-md": ["2.25rem", { "lineHeight": "2.75rem", "fontWeight": "500" }] } } } }</script>
+        id="tailwind-config">
+        tailwind.config = {
+            "darkMode": "class",
+            "theme": {
+                "extend": {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#d5e5f0",
+                        "tertiary-container": "#1a2a37",
+                        "background": "#faf9f7",
+                        "on-surface": "#1a1c1b",
+                        "on-tertiary-container": "#8191a2",
+                        "on-tertiary-fixed": "#0d1d2a",
+                        "on-primary-fixed-variant": "#3a4951",
+                        "on-secondary-fixed": "#281800",
+                        "on-secondary-container": "#78603e",
+                        "surface-dim": "#dadad8",
+                        "on-secondary-fixed-variant": "#584323",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#e0c298",
+                        "inverse-surface": "#2f3130",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f4f3f1",
+                        "surface-bright": "#faf9f7",
+                        "secondary-fixed": "#fedeb2",
+                        "secondary-container": "#fedeb2",
+                        "inverse-primary": "#b9c9d3",
+                        "on-tertiary-fixed-variant": "#394857",
+                        "on-surface-variant": "#43474a",
+                        "surface-container": "#efeeec",
+                        "surface": "#faf9f7",
+                        "on-background": "#1a1c1b",
+                        "tertiary-fixed": "#d4e4f6",
+                        "outline-variant": "#c3c7ca",
+                        "surface-variant": "#e3e2e0",
+                        "tertiary-fixed-dim": "#b8c8da",
+                        "surface-container-highest": "#e3e2e0",
+                        "surface-container-high": "#e9e8e6",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#82919b",
+                        "primary": "#06151d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#0e1d25",
+                        "tertiary": "#051522",
+                        "secondary": "#725b38",
+                        "primary-fixed-dim": "#b9c9d3",
+                        "surface-tint": "#51616a",
+                        "primary-container": "#1b2a32",
+                        "inverse-on-surface": "#f1f1ef",
+                        "outline": "#73787b",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "space-sm": "0.5rem",
+                        "space-xl": "2.5rem",
+                        "space-md": "1rem",
+                        "space-lg": "1.5rem",
+                        "gutter": "2rem",
+                        "space-3xl": "6rem",
+                        "space-xs": "0.25rem",
+                        "gutter-mobile": "1rem",
+                        "space-2xl": "4rem",
+                        "margin-mobile": "1.5rem",
+                        "margin": "4rem"
+                    },
+                    "fontFamily": {
+                        "title-editorial": ["Playfair Display"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "display-hero": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "label-uppercase": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-hero-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "title-editorial": ["1.25rem", {
+                            "lineHeight": "1.75rem",
+                            "letterSpacing": "0.01em",
+                            "fontWeight": "500"
+                        }],
+                        "body-sm": ["0.875rem", {
+                            "lineHeight": "1.375rem",
+                            "fontWeight": "400"
+                        }],
+                        "display-hero": ["4.5rem", {
+                            "lineHeight": "5rem",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "400"
+                        }],
+                        "headline-lg-mobile": ["2rem", {
+                            "lineHeight": "2.5rem",
+                            "letterSpacing": "0em",
+                            "fontWeight": "400"
+                        }],
+                        "body-md": ["1rem", {
+                            "lineHeight": "1.625rem",
+                            "fontWeight": "400"
+                        }],
+                        "headline-sm": ["1.5rem", {
+                            "lineHeight": "2rem",
+                            "fontWeight": "600"
+                        }],
+                        "body-lg": ["1.125rem", {
+                            "lineHeight": "1.875rem",
+                            "fontWeight": "400"
+                        }],
+                        "label-md": ["0.875rem", {
+                            "lineHeight": "1.25rem",
+                            "fontWeight": "500"
+                        }],
+                        "label-uppercase": ["0.75rem", {
+                            "lineHeight": "1rem",
+                            "letterSpacing": "0.12em",
+                            "fontWeight": "600"
+                        }],
+                        "headline-lg": ["3rem", {
+                            "lineHeight": "3.5rem",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "400"
+                        }],
+                        "display-hero-mobile": ["2.75rem", {
+                            "lineHeight": "3.25rem",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "400"
+                        }],
+                        "headline-md": ["2.25rem", {
+                            "lineHeight": "2.75rem",
+                            "fontWeight": "500"
+                        }]
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 
 <body class="bg-surface font-body-md text-on-surface antialiased">
@@ -193,15 +339,11 @@
                                 <span class="font-label-uppercase text-label-uppercase text-secondary tracking-widest">
                                     Bab I • Asal Usul Mahakarya
                                 </span>
-                                <h2
-                                    class="font-headline-lg text-headline-md md:text-headline-lg text-primary leading-tight">
-                                    Dari Gagasan Luhur Menuju Mahakarya Suaka Pesisir
+                                <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary leading-tight">
+                                    {{ $site->sejarah ?: 'Sejarah Haven Palais' }}
                                 </h2>
                                 <div
                                     class="flex flex-col gap-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                                    <p>
-                                        {{ $site->sejarah ?: 'Berakar pada perjumpaan emosional di tebing perawan Uluwatu lebih dari satu dekade lalu, Haven Palais diciptakan sebagai penghormatan terhadap kemegahan samudra dan kemurnian spiritual Bali Selatan.' }}
-                                    </p>
                                     <p>
                                         {{ $site->asal_usul ?: 'Arsitektur kami merajut keanggunan neoklasik proporsional Eropa dengan kekayaan vernakular Nusantara.' }}
                                     </p>

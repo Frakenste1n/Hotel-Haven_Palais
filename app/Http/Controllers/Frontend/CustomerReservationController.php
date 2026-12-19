@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Models\PaymentMethod;
 use App\Http\Controllers\Controller;
 use App\Models\Guest;
 use App\Models\Reservation;
@@ -14,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+
 
 class CustomerReservationController extends Controller
 {
@@ -42,27 +44,34 @@ class CustomerReservationController extends Controller
     }
 
     public function show(Reservation $reservation)
-{
-    $user = auth()->user();
+    {
+        $user = auth()->user();
 
-    if (! $user->hasRole('customer') || $user->isStaff()) {
-        return redirect()
-            ->route('home')
-            ->with('error', 'Akses halaman tidak diizinkan.');
+        if (! $user->hasRole('customer') || $user->isStaff()) {
+            return redirect()
+                ->route('home')
+                ->with('error', 'Akses halaman tidak diizinkan.');
+        }
+
+        // Pastikan reservasi milik customer yang sedang login
+        abort_unless($reservation->user_id === $user->id, 404);
+
+        $reservation->load([
+            'guest',
+            'details.roomType',
+            'details.room',
+            'payments.paymentMethod',
+        ]);
+
+        $paymentMethods = PaymentMethod::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        return view(
+            'frontend.customer.detail-reservasi',
+            compact('reservation', 'paymentMethods')
+        );
     }
-
-    // Pastikan reservasi milik customer yang sedang login
-    abort_unless($reservation->user_id === $user->id, 404);
-
-    $reservation->load([
-        'guest',
-        'details.roomType',
-        'details.room',
-        'payments.paymentMethod',
-    ]);
-
-    return view('frontend.customer.detail-reservasi', compact('reservation'));
-}
     public function store(Request $request): RedirectResponse
     {
         $user = $request->user();
@@ -178,9 +187,82 @@ class CustomerReservationController extends Controller
             return $code;
         });
 
-        return redirect()->route('kamar.index')->with(
+        return redirect()
+            ->route('customer.reservations.index')
+            ->with(
+                'success',
+                'Reservasi berhasil dibuat. Kode booking: ' . $bookingCode
+            );
+    }
+    public function pay(
+        Request $request,
+        Reservation $reservation
+    ): RedirectResponse {
+
+        $user = $request->user();
+
+        abort_unless(
+            $user->is_active &&
+                $user->hasRole('customer') &&
+                !$user->isStaff() &&
+                (int) $reservation->user_id === (int) $user->id,
+            403
+        );
+
+        $data = $request->validate([
+            'payment_method_id' => ['required', 'integer'],
+            'proof' => ['required', 'image', 'max:4096'],
+            'reference_code' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        DB::transaction(function () use (
+            $reservation,
+            $data,
+            $request
+        ) {
+
+            $booking = Reservation::lockForUpdate()
+                ->findOrFail($reservation->id);
+
+            abort_unless(
+                $booking->status === 'pending_payment',
+                422
+            );
+
+            $method = PaymentMethod::where('is_active', true)
+                ->findOrFail($data['payment_method_id']);
+
+            $remaining = round(
+                (float) $booking->total_amount -
+                    (float) $booking->payments()
+                        ->whereIn('status', [
+                            'paid',
+                            'waiting_verification'
+                        ])
+                        ->sum('amount'),
+                2
+            );
+
+            if ($remaining <= 0) {
+                throw ValidationException::withMessages([
+                    'proof' => 'Pembayaran sudah lunas atau sedang diverifikasi.'
+                ]);
+            }
+
+            $booking->payments()->create([
+                'payment_method_id' => $method->id,
+                'invoice_number' => 'INV-' . Str::uuid(),
+                'amount' => $remaining,
+                'status' => 'waiting_verification',
+                'proof_path' => $request->file('proof')
+                    ->store('payments', 'public'),
+                'reference_code' => $data['reference_code'] ?? null,
+            ]);
+        });
+
+        return back()->with(
             'success',
-            'Reservasi berhasil dibuat. Kode booking: ' . $bookingCode
+            'Bukti pembayaran dikirim untuk verifikasi admin.'
         );
     }
     private function roomIsBlocked(

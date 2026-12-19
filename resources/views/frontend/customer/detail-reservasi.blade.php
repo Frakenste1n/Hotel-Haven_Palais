@@ -1,4 +1,3 @@
-
 @extends('frontend.layouts.app')
 
 @section('title', 'Detail Reservasi')
@@ -101,17 +100,17 @@
                     </h2>
 
                     @foreach ($reservation->details as $detail)
-                        <div class="border-b border-outline-variant/30 last:border-0 py-4 first:pt-0 last:pb-0">
-                            <p class="font-semibold text-primary">
-                                {{ $detail->roomType->name ?? 'Tipe kamar tidak tersedia' }}
-                            </p>
+                    <div class="border-b border-outline-variant/30 last:border-0 py-4 first:pt-0 last:pb-0">
+                        <p class="font-semibold text-primary">
+                            {{ $detail->roomType->name ?? 'Tipe kamar tidak tersedia' }}
+                        </p>
 
-                            <div class="text-sm text-on-surface-variant mt-2 space-y-1">
-                                <p>Nomor kamar: {{ $detail->room->room_number ?? 'Belum ditentukan' }}</p>
-                                <p>Jumlah kamar: {{ $detail->quantity }}</p>
-                                <p>Harga per malam: Rp {{ number_format($detail->price_per_night, 0, ',', '.') }}</p>
-                            </div>
+                        <div class="text-sm text-on-surface-variant mt-2 space-y-1">
+                            <p>Nomor kamar: {{ $detail->room->room_number ?? 'Belum ditentukan' }}</p>
+                            <p>Jumlah kamar: {{ $detail->quantity }}</p>
+                            <p>Harga per malam: Rp {{ number_format($detail->price_per_night, 0, ',', '.') }}</p>
                         </div>
+                    </div>
                     @endforeach
                 </div>
 
@@ -167,28 +166,146 @@
                         Riwayat Pembayaran
                     </h2>
 
-                    @forelse ($reservation->payments as $payment)
-                        <div class="border-b border-outline-variant/30 last:border-0 py-3 first:pt-0 last:pb-0">
-                            <p class="font-medium text-primary">
-                                {{ $payment->invoice_number ?? 'Pembayaran' }}
-                            </p>
+                    @if(session('success'))
+                    <p class="text-green-700">
+                        {{ session('success') }}
+                    </p>
+                    @endif
 
-                            <p class="text-sm text-on-surface-variant mt-1">
-                                {{ $payment->paymentMethod->name ?? 'Metode tidak tersedia' }}
-                            </p>
+                    @foreach($errors->all() as $error)
+                    <p class="text-red-700">{{ $error }}</p>
+                    @endforeach
 
-                            <p class="text-sm text-primary mt-1">
-                                Rp {{ number_format($payment->amount, 0, ',', '.') }}
-                            </p>
+                    @if($reservation->status === 'pending_payment')
 
-                            <p class="text-xs text-secondary mt-1">
-                                {{ ucwords(str_replace('_', ' ', $payment->status)) }}
-                            </p>
-                        </div>
-                    @empty
-                        <p class="text-sm text-on-surface-variant">
-                            Belum ada transaksi pembayaran.
+                    @php
+                    $remaining = max(
+                    0,
+                    $reservation->total_amount -
+                    $reservation->payments
+                    ->whereIn('status', [
+                    'paid',
+                    'waiting_verification'
+                    ])
+                    ->sum('amount')
+                    );
+                    @endphp
+
+                    @if($remaining > 0 && $paymentMethods->isNotEmpty())
+
+                    <form
+                        class="space-y-4 mb-6"
+                        method="POST"
+                        enctype="multipart/form-data"
+                        action="{{ route('customer.payment', $reservation) }}">
+
+                        @csrf
+
+                        <p class="font-semibold">
+                            Sisa pembayaran:
+                            Rp {{ number_format($remaining, 0, ',', '.') }}
                         </p>
+
+                        <h3 class="font-semibold">
+                            Pilih Metode Pembayaran
+                        </h3>
+
+                        @foreach($paymentMethods as $method)
+
+                        <label class="block border rounded-lg p-3">
+
+                            <input
+                                type="radio"
+                                name="payment_method_id"
+                                value="{{ $method->id }}"
+                                required>
+
+                            {{ $method->name }}
+
+                            <span class="block text-sm">
+                                {{ $method->account_number }}
+                            </span>
+
+                            <span class="block text-sm">
+                                {{ $method->account_name }}
+                            </span>
+
+                            <span class="block text-sm">
+                                {{ $method->instructions }}
+                            </span>
+
+                        </label>
+
+                        @endforeach
+
+                        <label class="block">
+                            Kode Referensi (Opsional)
+
+                            <input
+                                type="text"
+                                class="border rounded w-full p-2"
+                                name="reference_code"
+                                maxlength="100">
+                        </label>
+
+                        <label class="block">
+                            Bukti Pembayaran
+
+                            <input
+                                type="file"
+                                name="proof"
+                                accept="image/*"
+                                required>
+                        </label>
+
+                        <button type="submit"
+                            class="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3 rounded-lg transition-all cursor-pointer">
+                            <span class="material-symbols-outlined">
+                                upload_file
+                            </span>
+
+                            Kirim Bukti Pembayaran
+
+                        </button>
+
+                    </form>
+
+                    @elseif($remaining > 0)
+
+                    <p>Belum ada metode pembayaran aktif.</p>
+
+                    @else
+
+                    <p>
+                        Pembayaran sedang diproses atau telah lunas.
+                    </p>
+
+                    @endif
+
+                    @endif
+
+                    @forelse ($reservation->payments as $payment)
+                    <div class="border-b border-outline-variant/30 last:border-0 py-3 first:pt-0 last:pb-0">
+                        <p class="font-medium text-primary">
+                            {{ $payment->invoice_number ?? 'Pembayaran' }}
+                        </p>
+
+                        <p class="text-sm text-on-surface-variant mt-1">
+                            {{ $payment->paymentMethod->name ?? 'Metode tidak tersedia' }}
+                        </p>
+
+                        <p class="text-sm text-primary mt-1">
+                            Rp {{ number_format($payment->amount, 0, ',', '.') }}
+                        </p>
+
+                        <p class="text-xs text-secondary mt-1">
+                            {{ ucwords(str_replace('_', ' ', $payment->status)) }}
+                        </p>
+                    </div>
+                    @empty
+                    <p class="text-sm text-on-surface-variant">
+                        Belum ada transaksi pembayaran.
+                    </p>
                     @endforelse
                 </div>
 

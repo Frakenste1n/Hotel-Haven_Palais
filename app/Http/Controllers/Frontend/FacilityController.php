@@ -12,7 +12,7 @@ class FacilityController extends Controller
         $facilities = ResortFacility::with([
             'category',
             'images' => function ($query) {
-                $query->where('is_primary', true)
+                $query->orderByDesc('is_primary')
                     ->orderBy('sort_order');
             },
         ])
@@ -23,6 +23,9 @@ class FacilityController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('frontend.fasilitas.fasilitas', compact('facilities'));
+        return view(
+            'frontend.fasilitas.fasilitas',
+            compact('facilities')
+        );
     }
 }

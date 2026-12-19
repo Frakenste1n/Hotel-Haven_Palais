@@ -85,65 +85,65 @@
 
             <!-- Tombol Aksi -->
             @if (auth()->check() && auth()->user()->hasRole('customer'))
-                <div class="relative group">
+            <div class="relative group">
 
-                    <!-- Tombol Profil -->
-                    <button type="button" aria-label="Profil"
-                        class="border border-outline-variant/60 hover:border-primary text-primary px-3 py-2 rounded-lg transition-all flex items-center gap-1.5 bg-surface-container shadow-sm">
+                <!-- Tombol Profil -->
+                <button type="button" aria-label="Profil"
+                    class="border border-outline-variant/60 hover:border-primary text-primary px-3 py-2 rounded-lg transition-all flex items-center gap-1.5 bg-surface-container shadow-sm">
 
-                        <span class="material-symbols-outlined text-[20px] text-secondary">
-                            account_circle
-                        </span>
-
-                        <span class="material-symbols-outlined text-[16px]">
-                            expand_more
-                        </span>
-                    </button>
-
-                    <!-- Dropdown -->
-                    <div
-                        class="absolute right-0 top-full pt-2 w-52 invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 z-50">
-
-                        <div
-                            class="bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-xl overflow-hidden">
-
-                            <a href="{{ route('customer.reservations.index') }}"
-                                class="flex items-center gap-3 px-4 py-3 text-sm text-primary hover:bg-surface-container-low transition-colors">
-                                <span class="material-symbols-outlined text-[18px]">history</span>
-                                Riwayat
-                            </a>
-
-                            <a href="#"
-                                class="flex items-center gap-3 px-4 py-3 text-sm text-primary hover:bg-surface-container-low transition-colors">
-                                <span class="material-symbols-outlined text-[18px]">settings</span>
-                                Pengaturan
-                            </a>
-
-                            <div class="border-t border-outline-variant/30"></div>
-
-                            <form action="{{ route('customer.logout') }}" method="POST">
-                                @csrf
-
-                                <button type="submit"
-                                    class="w-full flex items-center gap-3 px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition-colors">
-                                    <span class="material-symbols-outlined text-[18px]">logout</span>
-                                    Logout
-                                </button>
-                            </form>
-
-                        </div>
-                    </div>
-                </div>
-            @else
-                <a class="border border-outline-variant/60 hover:border-primary text-primary px-5 py-2.5 rounded font-label-uppercase text-label-uppercase tracking-widest transition-all flex items-center gap-2 bg-surface-container-lowest/80 shadow-sm"
-                    href="{{ route('customer.login') }}">
-
-                    <span class="material-symbols-outlined text-[18px] text-secondary">
-                        lock
+                    <span class="material-symbols-outlined text-[20px] text-secondary">
+                        account_circle
                     </span>
 
-                    <span>Masuk</span>
-                </a>
+                    <span class="material-symbols-outlined text-[16px]">
+                        expand_more
+                    </span>
+                </button>
+
+                <!-- Dropdown -->
+                <div
+                    class="absolute right-0 top-full pt-2 w-52 invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 z-50">
+
+                    <div
+                        class="bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-xl overflow-hidden">
+
+                        <a href="{{ route('customer.reservations.index') }}"
+                            class="flex items-center gap-3 px-4 py-3 text-sm text-primary hover:bg-surface-container-low transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">history</span>
+                            Riwayat
+                        </a>
+
+                        <a href="#"
+                            class="flex items-center gap-3 px-4 py-3 text-sm text-primary hover:bg-surface-container-low transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">settings</span>
+                            Pengaturan
+                        </a>
+
+                        <div class="border-t border-outline-variant/30"></div>
+
+                        <form action="{{ route('customer.logout') }}" method="POST">
+                            @csrf
+
+                            <button type="submit"
+                                class="w-full flex items-center gap-3 px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                                <span class="material-symbols-outlined text-[18px]">logout</span>
+                                Logout
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+            @else
+            <a class="border border-outline-variant/60 hover:border-primary text-primary px-5 py-2.5 rounded font-label-uppercase text-label-uppercase tracking-widest transition-all flex items-center gap-2 bg-surface-container-lowest/80 shadow-sm"
+                href="{{ route('customer.login') }}">
+
+                <span class="material-symbols-outlined text-[18px] text-secondary">
+                    lock
+                </span>
+
+                <span>Masuk</span>
+            </a>
             @endif
         </div>
     </div>
@@ -224,13 +224,16 @@
                     Fasilitas Resor
                 </a>
 
-                <!-- Reservasi -->
-                <a href="/reservasi"
-                    class="flex items-center gap-3.5 px-4 py-3 transition-all rounded-lg
-        {{ request()->is('reservasi*') ? 'bg-primary-container text-on-primary font-semibold shadow-sm' : 'font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }}">
+                <!-- Promosi & Paket -->
 
-                    <span class="material-symbols-outlined text-[20px]">calendar_month</span>
-                    Reservasi
+                <a
+                    href="{{ route('frontend.offers') }}"
+                    class="flex items-center gap-3.5 px-4 py-3 rounded-lg">
+
+                    <span class="material-symbols-outlined text-[20px]">
+                        local_offer
+                    </span>
+                    Promosi & Paket
                 </a>
 
                 <!-- Ulasan -->
@@ -259,38 +262,49 @@
         <div class="px-6 flex flex-col gap-4 mt-6">
 
             <!-- Rating -->
-            <div
-                class="p-4 rounded-xl bg-surface-container-lowest shadow-[0_12px_32px_-4px_rgba(27,42,50,0.05)] border border-outline-variant/30">
+            @php
 
-                <div class="flex items-center justify-between mb-2">
+            $ratingStats = \App\Models\Review::approved()
+            ->selectRaw('COUNT(*) as total, AVG(rating) as average')
+            ->first();
 
-                    <div class="flex items-center gap-0.5 text-secondary">
+            @endphp
 
-                        <span class="material-symbols-outlined text-[16px]">star</span>
-                        <span class="material-symbols-outlined text-[16px]">star</span>
-                        <span class="material-symbols-outlined text-[16px]">star</span>
-                        <span class="material-symbols-outlined text-[16px]">star</span>
-                        <span class="material-symbols-outlined text-[16px]">star</span>
+            <a
+                href="/ulasan"
+                class="block p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30">
 
-                    </div>
+                <span class="font-label-uppercase text-label-uppercase text-secondary">
+                    Penilaian Tamu
+                </span>
 
-                    <span
-                        class="font-label-uppercase text-[10px] bg-secondary-fixed/30 text-on-secondary-container px-2 py-0.5 rounded font-semibold">
-                        4.9/5 Excellent
+                @if($ratingStats->total > 0)
+
+                <div class="flex items-center gap-2 mt-2">
+
+                    <span class="material-symbols-outlined text-secondary">
+                        star
+                    </span>
+
+                    <span class="text-2xl font-semibold text-primary">
+
+                        {{ number_format($ratingStats->average, 1) }}/5
+
                     </span>
 
                 </div>
 
-                <p class="font-title-editorial text-body-sm text-primary italic leading-snug mb-2">
-                    “Pengalaman liburan yang magis dan tak terlupakan.”
+                <p class="text-sm text-on-surface-variant mt-1">
+                    Berdasarkan {{ $ratingStats->total }} ulasan tamu
                 </p>
 
-                <span class="font-label-uppercase text-[10px] text-on-surface-variant block tracking-wider">
-                    — Alexandra D. • Verified Guest
-                </span>
+                @else
+                <p class="text-sm mt-2">
+                    Belum ada ulasan tamu.
+                </p>
+                @endif
 
-            </div>
-
+            </a>
 
             <!-- Concierge -->
             <div class="p-4 rounded-xl bg-surface-container-lowest shadow-[0_12px_32px_-4px_rgba(27,42,50,0.05)]">

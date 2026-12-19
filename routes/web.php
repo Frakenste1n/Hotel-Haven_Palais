@@ -66,25 +66,25 @@ Route::get('/', function () {
         ->first();
 
     $reviews = \App\Models\Review::with('user')
-    ->where('status', 'approved')
-    ->latest()
-    ->limit(2)
-    ->get();
+        ->where('status', 'approved')
+        ->latest()
+        ->limit(2)
+        ->get();
 
     $galleries = \App\Models\Gallery::with('category')
-    ->where('is_published', true)
-    ->orderBy('sort_order')
-    ->get();
+        ->where('is_published', true)
+        ->orderBy('sort_order')
+        ->get();
 
-return view('frontend.beranda.index', compact(
-    'galleryImages',
-    'activeRoomTypes',
-    'featuredRoomTypes',
-    'facilities',
-    'banner',
-    'reviews',
-    'galleries'
-));
+    return view('frontend.beranda.index', compact(
+        'galleryImages',
+        'activeRoomTypes',
+        'featuredRoomTypes',
+        'facilities',
+        'banner',
+        'reviews',
+        'galleries'
+    ));
 })->name('home');
 
 // Customer Authentication
@@ -103,6 +103,37 @@ Route::post('/register', [CustomerAuthController::class, 'register'])
 Route::post('/logout', [CustomerAuthController::class, 'logout'])
     ->middleware('auth')
     ->name('customer.logout');
+
+Route::get('/promosi-paket', function () {
+    $active = fn($query) => $query
+        ->where('is_active', true)
+        ->where(fn($q) => $q
+            ->whereNull('starts_at')
+            ->orWhere('starts_at', '<=', now()))
+        ->where(fn($q) => $q
+            ->whereNull('ends_at')
+            ->orWhere('ends_at', '>=', now()));
+
+    $promotions = $active(\App\Models\Promotion::query())
+        ->where(fn($q) => $q
+            ->whereNull('max_uses')
+            ->orWhereColumn('used_count', '<', 'max_uses'))
+        ->get();
+
+    $packages = $active(
+        \App\Models\Package::with('roomTypes')
+    )->get();
+
+    return view('frontend.offers', compact(
+        'promotions',
+        'packages'
+    ));
+})->name('frontend.offers');
+
+Route::post(
+    '/riwayat-reservasi/{reservation}/payment',
+    [CustomerReservationController::class, 'pay']
+)->middleware('auth')->name('customer.payment');
 
 // Customer Pages
 Route::get('/kamar', [RoomController::class, 'index'])
@@ -125,13 +156,7 @@ Route::get('/fasilitas', [FacilityController::class, 'index'])
 Route::post('/reservasi-fasilitas', [CustomerFacilityReservationController::class, 'store'])
     ->name('customer.facility-reservations.store');
 
-Route::get('/reservasi', function () {
-    $roomTypes = RoomType::with('images')
-        ->where('is_active', true)
-        ->get();
-
-    return view('frontend.reservasi.reservasi', compact('roomTypes'));
-});
+Route::redirect('/reservasi', '/kamar');
 
 Route::get('/tentang', function () {
     $site = \App\Models\Setting::current();
@@ -177,11 +202,11 @@ Route::get('/ulasan', function () {
 });
 // Additional Frontend Pages
 Route::get('/login/register', function () {
-    return view('frontend.login.register');
+    return redirect()->route('customer.register');
 });
 
 Route::get('/beranda/listkamar', function () {
-    return view('frontend.beranda.listkamar');
+    return redirect()->route('kamar.index');
 });
 
 // Customer Reviews

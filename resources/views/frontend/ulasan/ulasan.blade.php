@@ -12,7 +12,7 @@
 <head>
     <meta charset="utf-8" />
     @if($site->site_favicon)
-        <link rel="icon" href="{{ $site->fileUrl('site_favicon') }}">
+    <link rel="icon" href="{{ $site->fileUrl('site_favicon') }}">
     @endif
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="web_dashboard" name="shell-type" />
@@ -61,7 +61,153 @@
     </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script
-        id="tailwind-config">tailwind.config = { "darkMode": "class", "theme": { "extend": { "colors": { "surface-variant": "#e3e2e0", "primary": "#06151d", "error-container": "#ffdad6", "on-tertiary-fixed-variant": "#394857", "primary-fixed": "#d5e5f0", "on-tertiary": "#ffffff", "tertiary": "#051522", "on-error": "#ffffff", "on-error-container": "#93000a", "surface-container-high": "#e9e8e6", "surface": "#faf9f7", "secondary-fixed-dim": "#e0c298", "on-primary-fixed-variant": "#3a4951", "on-secondary": "#ffffff", "on-primary": "#ffffff", "surface-bright": "#faf9f7", "on-primary-fixed": "#0e1d25", "inverse-primary": "#b9c9d3", "on-surface-variant": "#43474a", "tertiary-container": "#1a2a37", "error": "#ba1a1a", "secondary-fixed": "#fedeb2", "outline": "#73787b", "on-primary-container": "#82919b", "inverse-on-surface": "#f1f1ef", "primary-container": "#1b2a32", "on-tertiary-container": "#8191a2", "surface-container-low": "#f4f3f1", "outline-variant": "#c3c7ca", "surface-container": "#efeeec", "on-secondary-container": "#78603e", "surface-tint": "#51616a", "surface-container-highest": "#e3e2e0", "inverse-surface": "#2f3130", "on-background": "#1a1c1b", "secondary-container": "#fedeb2", "secondary": "#725b38", "surface-dim": "#dadad8", "on-tertiary-fixed": "#0d1d2a", "on-secondary-fixed-variant": "#584323", "background": "#faf9f7", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#281800", "tertiary-fixed-dim": "#b8c8da", "on-surface": "#1a1c1b", "tertiary-fixed": "#d4e4f6", "primary-fixed-dim": "#b9c9d3" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "4rem", "space-2xl": "4rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "margin-mobile": "1.5rem", "space-md": "1rem", "gutter-mobile": "1rem", "space-3xl": "6rem", "gutter": "2rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": ["Plus Jakarta Sans"], "title-editorial": ["Playfair Display"], "label-md": ["Plus Jakarta Sans"], "label-uppercase": ["Plus Jakarta Sans"], "headline-lg": ["Playfair Display"], "display-hero": ["Playfair Display"], "display-hero-mobile": ["Playfair Display"], "headline-lg-mobile": ["Playfair Display"], "headline-sm": ["Playfair Display"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Playfair Display"], "body-sm": ["Plus Jakarta Sans"] }, "fontSize": { "body-lg": ["1.125rem", { "lineHeight": "1.875rem", "fontWeight": "400" }], "title-editorial": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "0.01em", "fontWeight": "500" }], "label-md": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "500" }], "label-uppercase": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.12em", "fontWeight": "600" }], "headline-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.01em", "fontWeight": "400" }], "display-hero": ["4.5rem", { "lineHeight": "5rem", "letterSpacing": "-0.02em", "fontWeight": "400" }], "display-hero-mobile": ["2.75rem", { "lineHeight": "3.25rem", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "0em", "fontWeight": "400" }], "headline-sm": ["1.5rem", { "lineHeight": "2rem", "fontWeight": "600" }], "body-md": ["1rem", { "lineHeight": "1.625rem", "fontWeight": "400" }], "headline-md": ["2.25rem", { "lineHeight": "2.75rem", "fontWeight": "500" }], "body-sm": ["0.875rem", { "lineHeight": "1.375rem", "fontWeight": "400" }] } } } }</script>
+        id="tailwind-config">
+        tailwind.config = {
+            "darkMode": "class",
+            "theme": {
+                "extend": {
+                    "colors": {
+                        "surface-variant": "#e3e2e0",
+                        "primary": "#06151d",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#394857",
+                        "primary-fixed": "#d5e5f0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#051522",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e9e8e6",
+                        "surface": "#faf9f7",
+                        "secondary-fixed-dim": "#e0c298",
+                        "on-primary-fixed-variant": "#3a4951",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf9f7",
+                        "on-primary-fixed": "#0e1d25",
+                        "inverse-primary": "#b9c9d3",
+                        "on-surface-variant": "#43474a",
+                        "tertiary-container": "#1a2a37",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#fedeb2",
+                        "outline": "#73787b",
+                        "on-primary-container": "#82919b",
+                        "inverse-on-surface": "#f1f1ef",
+                        "primary-container": "#1b2a32",
+                        "on-tertiary-container": "#8191a2",
+                        "surface-container-low": "#f4f3f1",
+                        "outline-variant": "#c3c7ca",
+                        "surface-container": "#efeeec",
+                        "on-secondary-container": "#78603e",
+                        "surface-tint": "#51616a",
+                        "surface-container-highest": "#e3e2e0",
+                        "inverse-surface": "#2f3130",
+                        "on-background": "#1a1c1b",
+                        "secondary-container": "#fedeb2",
+                        "secondary": "#725b38",
+                        "surface-dim": "#dadad8",
+                        "on-tertiary-fixed": "#0d1d2a",
+                        "on-secondary-fixed-variant": "#584323",
+                        "background": "#faf9f7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#281800",
+                        "tertiary-fixed-dim": "#b8c8da",
+                        "on-surface": "#1a1c1b",
+                        "tertiary-fixed": "#d4e4f6",
+                        "primary-fixed-dim": "#b9c9d3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "4rem",
+                        "space-2xl": "4rem",
+                        "space-sm": "0.5rem",
+                        "space-xl": "2.5rem",
+                        "space-lg": "1.5rem",
+                        "margin-mobile": "1.5rem",
+                        "space-md": "1rem",
+                        "gutter-mobile": "1rem",
+                        "space-3xl": "6rem",
+                        "gutter": "2rem",
+                        "space-xs": "0.25rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "title-editorial": ["Playfair Display"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "label-uppercase": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-hero": ["Playfair Display"],
+                        "display-hero-mobile": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Playfair Display"],
+                        "body-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["1.125rem", {
+                            "lineHeight": "1.875rem",
+                            "fontWeight": "400"
+                        }],
+                        "title-editorial": ["1.25rem", {
+                            "lineHeight": "1.75rem",
+                            "letterSpacing": "0.01em",
+                            "fontWeight": "500"
+                        }],
+                        "label-md": ["0.875rem", {
+                            "lineHeight": "1.25rem",
+                            "fontWeight": "500"
+                        }],
+                        "label-uppercase": ["0.75rem", {
+                            "lineHeight": "1rem",
+                            "letterSpacing": "0.12em",
+                            "fontWeight": "600"
+                        }],
+                        "headline-lg": ["3rem", {
+                            "lineHeight": "3.5rem",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "400"
+                        }],
+                        "display-hero": ["4.5rem", {
+                            "lineHeight": "5rem",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "400"
+                        }],
+                        "display-hero-mobile": ["2.75rem", {
+                            "lineHeight": "3.25rem",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "400"
+                        }],
+                        "headline-lg-mobile": ["2rem", {
+                            "lineHeight": "2.5rem",
+                            "letterSpacing": "0em",
+                            "fontWeight": "400"
+                        }],
+                        "headline-sm": ["1.5rem", {
+                            "lineHeight": "2rem",
+                            "fontWeight": "600"
+                        }],
+                        "body-md": ["1rem", {
+                            "lineHeight": "1.625rem",
+                            "fontWeight": "400"
+                        }],
+                        "headline-md": ["2.25rem", {
+                            "lineHeight": "2.75rem",
+                            "fontWeight": "500"
+                        }],
+                        "body-sm": ["0.875rem", {
+                            "lineHeight": "1.375rem",
+                            "fontWeight": "400"
+                        }]
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 
 <body class="bg-surface font-body-md text-on-surface antialiased">
@@ -117,10 +263,10 @@
                                     <div class="flex items-center gap-1 text-secondary">
                                         @for ($i = 1; $i <= 5; $i++)
                                             <span class="material-symbols-outlined text-[26px]"
-                                                style="font-variation-settings: 'FILL' {{ $i <= round($averageRating) ? 1 : 0 }};">
-                                                star
+                                            style="font-variation-settings: 'FILL' {{ $i <= round($averageRating) ? 1 : 0 }};">
+                                            star
                                             </span>
-                                        @endfor
+                                            @endfor
                                     </div>
                                     <div class="flex items-baseline gap-2">
                                         <span
@@ -181,18 +327,18 @@
                                                     class="material-symbols-outlined absolute right-2.5 top-2.5 text-[20px] pointer-events-none text-on-surface-variant">expand_more</span>
                                             </div>
                                             @if (auth()->check() && $eligibleReservations->isNotEmpty())
-                                                <button type="button"
-                                                    class="bg-primary-container hover:bg-primary text-on-primary px-5 py-2.5 rounded font-label-uppercase text-label-uppercase tracking-widest transition-all shadow-sm flex items-center gap-2"
-                                                    onclick="document.getElementById('review-form-modal').classList.remove('hidden')">
-                                                    <span class="material-symbols-outlined text-[16px]">edit_note</span>
-                                                    <span>Tulis Ulasan</span>
-                                                </button>
+                                            <button type="button"
+                                                class="bg-primary-container hover:bg-primary text-on-primary px-5 py-2.5 rounded font-label-uppercase text-label-uppercase tracking-widest transition-all shadow-sm flex items-center gap-2"
+                                                onclick="document.getElementById('review-form-modal').classList.remove('hidden')">
+                                                <span class="material-symbols-outlined text-[16px]">edit_note</span>
+                                                <span>Tulis Ulasan</span>
+                                            </button>
                                             @elseif (!auth()->check())
-                                                <a href="{{ route('login') }}"
-                                                    class="bg-primary-container hover:bg-primary text-on-primary px-5 py-2.5 rounded font-label-uppercase text-label-uppercase tracking-widest transition-all shadow-sm flex items-center gap-2">
-                                                    <span class="material-symbols-outlined text-[16px]">login</span>
-                                                    <span>Masuk untuk Mengulas</span>
-                                                </a>
+                                            <a href="{{ route('customer.login') }}"
+                                                class="bg-primary-container hover:bg-primary text-on-primary px-5 py-2.5 rounded font-label-uppercase text-label-uppercase tracking-widest transition-all shadow-sm flex items-center gap-2">
+                                                <span class="material-symbols-outlined text-[16px]">login</span>
+                                                <span>Masuk untuk Mengulas</span>
+                                            </a>
                                             @endif
                                         </div>
                                     </div>
@@ -448,76 +594,76 @@
                             </h2>
                         </div>
                         <!-- Category Pills -->
-<div class="flex flex-wrap items-center gap-2" id="filter-pill-container">
-    <button
-        class="review-tab-btn active px-4 py-2 rounded-full font-label-uppercase text-[11px] tracking-wider transition-all bg-primary text-on-primary shadow-sm"
-        data-category="all">
-        Semua ({{ $reviewCount }})
-    </button>
-</div>
+                        <div class="flex flex-wrap items-center gap-2" id="filter-pill-container">
+                            <button
+                                class="review-tab-btn active px-4 py-2 rounded-full font-label-uppercase text-[11px] tracking-wider transition-all bg-primary text-on-primary shadow-sm"
+                                data-category="all">
+                                Semua ({{ $reviewCount }})
+                            </button>
+                        </div>
                     </div>
                     @forelse ($approvedReviews as $review)
-                        <div class="review-card">
-                            <div class="flex items-center gap-1 text-secondary">
-                                @for ($i = 1; $i <= 5; $i++)
-                                    <span class="material-symbols-outlined"
-                                        style="font-variation-settings: 'FILL' {{ $i <= $review->rating ? 1 : 0 }};">
-                                        star
-                                    </span>
+                    <div class="review-card">
+                        <div class="flex items-center gap-1 text-secondary">
+                            @for ($i = 1; $i <= 5; $i++)
+                                <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' {{ $i <= $review->rating ? 1 : 0 }};">
+                                star
+                                </span>
                                 @endfor
-                            </div>
-
-                            <p class="mt-3">
-                                {{ $review->comment ?: 'Tidak ada komentar.' }}
-                            </p>
-
-                            @if ($review->photo_path)
-                                <img src="{{ asset('storage/' . $review->photo_path) }}" alt="Foto ulasan"
-                                    class="mt-3 w-full rounded-xl object-cover">
-                            @endif
-
-                            <div class="mt-4">
-                                <p class="font-semibold">
-                                    {{ $review->user->name ?? 'Customer' }}
-                                </p>
-                                <p class="text-sm text-gray-500">
-                                    {{ $review->created_at->format('d M Y') }}
-                                </p>
-                            </div>
                         </div>
-                    @empty
-                        <p class="col-span-full text-center text-gray-500 py-10">
-                            Belum ada ulasan yang dipublikasikan.
+
+                        <p class="mt-3">
+                            {{ $review->comment ?: 'Tidak ada komentar.' }}
                         </p>
+
+                        @if ($review->photo_path)
+                        <img src="{{ asset('storage/' . $review->photo_path) }}" alt="Foto ulasan"
+                            class="mt-3 w-full rounded-xl object-cover">
+                        @endif
+
+                        <div class="mt-4">
+                            <p class="font-semibold">
+                                {{ $review->user->name ?? 'Customer' }}
+                            </p>
+                            <p class="text-sm text-gray-500">
+                                {{ $review->created_at->format('d M Y') }}
+                            </p>
+                        </div>
+                    </div>
+                    @empty
+                    <p class="col-span-full text-center text-gray-500 py-10">
+                        Belum ada ulasan yang dipublikasikan.
+                    </p>
                     @endforelse
                     <!-- Elegant Pagination -->
-<div class="flex items-center justify-center gap-2 pt-6">
-    @if ($approvedReviews->onFirstPage())
-        <span class="w-10 h-10 rounded-full bg-surface-container-low text-gray-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
-        </span>
-    @else
-        <a href="{{ $approvedReviews->previousPageUrl() }}"
-            class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container text-primary flex items-center justify-center transition-colors">
-            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
-        </a>
-    @endif
+                    <div class="flex items-center justify-center gap-2 pt-6">
+                        @if ($approvedReviews->onFirstPage())
+                        <span class="w-10 h-10 rounded-full bg-surface-container-low text-gray-400 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+                        </span>
+                        @else
+                        <a href="{{ $approvedReviews->previousPageUrl() }}"
+                            class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container text-primary flex items-center justify-center transition-colors">
+                            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+                        </a>
+                        @endif
 
-    <span class="w-10 h-10 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center shadow-sm">
-        {{ $approvedReviews->currentPage() }}
-    </span>
+                        <span class="w-10 h-10 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center shadow-sm">
+                            {{ $approvedReviews->currentPage() }}
+                        </span>
 
-    @if ($approvedReviews->hasMorePages())
-        <a href="{{ $approvedReviews->nextPageUrl() }}"
-            class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container text-primary flex items-center justify-center transition-colors">
-            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
-        </a>
-    @else
-        <span class="w-10 h-10 rounded-full bg-surface-container-low text-gray-400 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
-        </span>
-    @endif
-</div>
+                        @if ($approvedReviews->hasMorePages())
+                        <a href="{{ $approvedReviews->nextPageUrl() }}"
+                            class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container text-primary flex items-center justify-center transition-colors">
+                            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                        </a>
+                        @else
+                        <span class="w-10 h-10 rounded-full bg-surface-container-low text-gray-400 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                        </span>
+                        @endif
+                    </div>
             </div>
             </section>
             <!-- SHARE YOUR STORY REWARD CALLOUT (Haven Privilege) -->
@@ -610,9 +756,9 @@
                                 <option value="">Pilih Nomor Reservasi</option>
 
                                 @foreach ($eligibleReservations as $reservation)
-                                    <option value="{{ $reservation->booking_code }}">
-                                        {{ $reservation->booking_code }}
-                                    </option>
+                                <option value="{{ $reservation->booking_code }}">
+                                    {{ $reservation->booking_code }}
+                                </option>
                                 @endforeach
                             </select>
                         </div>
@@ -699,7 +845,7 @@
                         });
                     });
                 });
-                document.addEventListener('DOMContentLoaded', function () {
+                document.addEventListener('DOMContentLoaded', function() {
                     const starPicker = document.getElementById('modal-star-picker');
 
                     if (!starPicker) return;
@@ -711,10 +857,10 @@
                     const photoName = document.getElementById('review-photo-name');
 
                     if (photoInput && photoName) {
-                        photoInput.addEventListener('change', function () {
-                            photoName.textContent = this.files.length > 0
-                                ? this.files[0].name
-                                : '';
+                        photoInput.addEventListener('change', function() {
+                            photoName.textContent = this.files.length > 0 ?
+                                this.files[0].name :
+                                '';
                         });
                     }
 
@@ -735,20 +881,20 @@
 
                         ratingValue.value = rating;
 
-                        ratingDescription.textContent = rating > 0
-                            ? `${rating} dari 5 bintang - ${descriptions[rating]}`
-                            : 'Pilih rating 1–5 bintang';
+                        ratingDescription.textContent = rating > 0 ?
+                            `${rating} dari 5 bintang - ${descriptions[rating]}` :
+                            'Pilih rating 1–5 bintang';
                     }
 
                     stars.forEach(star => {
-                        star.addEventListener('click', function () {
+                        star.addEventListener('click', function() {
                             updateStars(Number(this.dataset.rating));
                         });
                     });
                     const reviewForm = document.getElementById('reviewForm');
 
                     if (reviewForm) {
-                        reviewForm.addEventListener('submit', function (event) {
+                        reviewForm.addEventListener('submit', function(event) {
                             if (Number(ratingValue.value) < 1 || Number(ratingValue.value) > 5) {
                                 event.preventDefault();
 

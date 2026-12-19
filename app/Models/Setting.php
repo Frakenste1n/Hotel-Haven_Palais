@@ -71,7 +71,7 @@ class Setting extends Model
         $path = $this->getAttribute($column);
 
         if (is_string($path) && $path !== '') {
-            return asset('storage/'.$path);
+            return asset('storage/' . $path);
         }
 
         return $fallback;
@@ -131,8 +131,8 @@ class Setting extends Model
                     ['name' => 'about_title', 'label' => 'Judul About', 'type' => 'text'],
                     ['name' => 'about_description', 'label' => 'Deskripsi About', 'type' => 'textarea'],
                     ['name' => 'about_image', 'label' => 'Gambar About', 'type' => 'image'],
-                    ['name' => 'sejarah', 'label' => 'Sejarah', 'type' => 'textarea'],
-                    ['name' => 'asal_usul', 'label' => 'Asal Usul', 'type' => 'textarea'],
+                    ['name' => 'sejarah', 'label' => 'Judul Sejarah', 'type' => 'textarea'],
+                    ['name' => 'asal_usul', 'label' => 'Asal Usul', 'type' => 'text'],
                     ['name' => 'founder_name', 'label' => 'Nama Tokoh Pendiri', 'type' => 'text'],
                     ['name' => 'founder_position', 'label' => 'Jabatan Tokoh Pendiri', 'type' => 'text'],
                     ['name' => 'founder_image', 'label' => 'Gambar Tokoh Pendiri', 'type' => 'image'],
@@ -152,7 +152,7 @@ class Setting extends Model
 
     protected static function booted(): void
     {
-        static::saved(fn () => static::forgetCache());
+        static::saved(fn() => static::forgetCache());
         static::deleted(function (self $setting) {
             $setting->deleteAllImages();
             static::forgetCache();
