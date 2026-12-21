@@ -16,7 +16,7 @@ class ResortFacilitiesController extends Controller
     public function index(Request $request): View
     {
         $activeTab = $request->get('tab', 'categories');
-        
+
         $categories = FacilityCategory::withCount('resortFacilities')->orderBy('sort_order')->paginate(10);
         $facilities = ResortFacility::with('category')->orderBy('sort_order')->paginate(10, ['*'], 'facilities_page')->withQueryString();
         $facilityImages = FacilityImage::with('resortFacility')->orderBy('sort_order')->paginate(12, ['*'], 'images_page')->withQueryString();
@@ -40,7 +40,7 @@ class ResortFacilitiesController extends Controller
             'slug' => $data['slug'] ?? $this->uniqueSlug($data['name'], FacilityCategory::class),
             'description' => $data['description'] ?? null,
             'sort_order' => $data['sort_order'] ?? 0,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
         ]);
 
         return redirect()
@@ -109,7 +109,7 @@ class ResortFacilitiesController extends Controller
             'operating_hours' => $data['operating_hours'] ?? null,
             'is_chargeable' => $request->boolean('is_chargeable'),
             'fee' => $data['fee'] ?? null,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
             'sort_order' => $data['sort_order'] ?? 0,
         ]);
 
@@ -142,7 +142,7 @@ class ResortFacilitiesController extends Controller
             'operating_hours' => $data['operating_hours'] ?? null,
             'is_chargeable' => $request->boolean('is_chargeable'),
             'fee' => $data['fee'] ?? null,
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->boolean('is_active', false),
             'sort_order' => $data['sort_order'] ?? 0,
         ]);
 

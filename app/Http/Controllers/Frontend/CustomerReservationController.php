@@ -113,7 +113,7 @@ class CustomerReservationController extends Controller
         $checkOut = Carbon::parse($data['check_out']);
         $nights = $checkIn->diffInDays($checkOut);
 
-        $bookingCode = DB::transaction(function () use ($data, $user, $roomType, $checkIn, $checkOut, $nights) {
+        $reservation = DB::transaction(function () use ($data, $user, $roomType, $checkIn, $checkOut, $nights) {
             // Kunci baris kamar agar tidak dialokasikan bersamaan
             $rooms = Room::query()
                 ->where('room_type_id', $roomType->id)
@@ -184,14 +184,14 @@ class CustomerReservationController extends Controller
                 'guests_count' => $data['guests_count'],
             ]);
 
-            return $code;
+            return $reservation;
         });
 
         return redirect()
-            ->route('customer.reservations.index')
+            ->route('customer.reservations.show', $reservation->id)
             ->with(
                 'success',
-                'Reservasi berhasil dibuat. Kode booking: ' . $bookingCode
+                'Reservasi berhasil dibuat. Silakan lanjutkan pembayaran.'
             );
     }
     public function pay(

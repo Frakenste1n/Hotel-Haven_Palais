@@ -156,7 +156,9 @@ Route::get('/fasilitas', [FacilityController::class, 'index'])
 Route::post('/reservasi-fasilitas', [CustomerFacilityReservationController::class, 'store'])
     ->name('customer.facility-reservations.store');
 
-Route::redirect('/reservasi', '/kamar');
+Route::get('/reservasi', function () {
+    return redirect()->route('kamar.index');
+});
 
 Route::get('/tentang', function () {
     $site = \App\Models\Setting::current();
